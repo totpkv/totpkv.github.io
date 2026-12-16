@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Política de Privacidad - TOTP Vault</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; line-height: 1.6; max-width: 800px; margin: 40px auto; padding: 0 20px; color: #1e293b; background: #f8fafc; }
+    h1, h2 { color: #0f172a; }
+    .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
+    a { color: #0284c7; }
+    code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Política de Privacidad de TOTP Vault</h1>
+    <p><strong>Última actualización:</strong> 15 de diciembre de 2026</p>
+
+    <p><strong>Abdias Rivera (Riveros)</strong>, San Luis Potosí, México, ha desarrollado la aplicación móvil <strong>TOTP Vault</strong> (paquete <code>com.abdias.totpvault</code>) como una herramienta de autenticación en dos pasos (2FA) con respaldo opcional en la nube bajo arquitectura de conocimiento cero (<em>Zero-Knowledge</em>).</p>
+
+    <h2>1. Información que recopilamos</h2>
+    <ul>
+      <li><strong>Identificador de usuario:</strong> un alias o nombre de usuario elegido libremente por el usuario (3 a 30 caracteres, letras, números, guion y guion bajo) para identificar su bóveda de respaldo. No solicitamos correo electrónico, número telefónico, contactos ni datos personales reales.</li>
+      <li><strong>Datos de la bóveda cifrada:</strong> si el usuario decide utilizar la función de sincronización en la nube, se almacena un paquete de datos cifrado que contiene sus cuentas TOTP (nombre del servicio y clave secreta).</li>
+      <li><strong>Hash de autenticación:</strong> un resumen SHA-256 derivado de usuario y contraseña maestra, usado solo para validar el acceso al respaldo.</li>
+      <li><strong>Fecha de actualización del respaldo:</strong> marca de tiempo del último guardado en la nube.</li>
+    </ul>
+    <p>La aplicación no recopila ubicación, contactos, identificadores publicitarios, estadísticas de uso ni datos de análisis. No contiene anuncios.</p>
+
+    <h2>2. Cifrado y seguridad de los datos (Zero-Knowledge)</h2>
+    <p>Todos los secretos TOTP se cifran localmente en el dispositivo del usuario mediante <strong>AES-GCM de 256 bits</strong> con una clave derivada de su contraseña maestra mediante <strong>PBKDF2-SHA256</strong> (150,000 iteraciones) antes de ser transmitidos a nuestros servidores alojados en la infraestructura de <strong>Cloudflare Workers y Cloudflare KV</strong>.</p>
+    <p>La contraseña maestra nunca se envía ni se almacena en nuestros servidores. Por lo tanto, el desarrollador no tiene acceso técnico para descifrar ni visualizar las cuentas TOTP almacenadas.</p>
+    <p>Toda la comunicación con el servidor se realiza mediante HTTPS. En el dispositivo, la bóveda local también se guarda cifrada con la misma clave derivada de la contraseña maestra.</p>
+
+    <h2>3. Uso de la cámara y permisos</h2>
+    <p>El acceso a la cámara se emplea exclusivamente de forma local para escanear códigos QR de configuración <code>otpauth://</code> al agregar una cuenta. El análisis del código se realiza en el propio dispositivo; no se graban, almacenan ni transmiten imágenes o video, y la app no solicita ningún otro permiso sensible.</p>
+
+    <h2>4. Compartición de datos con terceros</h2>
+    <p>No vendemos, alquilamos ni compartimos datos con terceros con fines publicitarios o de análisis. La infraestructura de almacenamiento en la nube opera sobre Cloudflare, Inc. únicamente para proveer la sincronización solicitada por el usuario.</p>
+
+    <h2>5. Retención y eliminación de datos</h2>
+    <p>Los datos cifrados permanecen almacenados mientras el usuario mantenga su respaldo activo. El usuario puede eliminar permanente e inmediatamente su cuenta y todos sus datos asociados en cualquier momento mediante dos vías:</p>
+    <ul>
+      <li>Directamente desde la aplicación móvil pulsando el botón <strong>«Eliminar mi cuenta»</strong>, que borra el respaldo en la nube y la copia local del dispositivo.</li>
+      <li>A través de nuestro portal web de eliminación de cuentas: <a href="./delete.html">Eliminar cuenta de TOTP Vault</a> (no requiere tener la app instalada).</li>
+    </ul>
+    <p>La eliminación es inmediata y total: no conservamos copias de respaldo ni registros de la bóveda eliminada.</p>
+
+    <h2>6. Menores de edad</h2>
+    <p>La aplicación está dirigida a personas mayores de 18 años y no está diseñada para menores ni recopila datos de menores de forma intencional.</p>
+
+    <h2>7. Contacto</h2>
+    <p>Si tienes preguntas sobre esta Política de Privacidad o deseas ejercer la eliminación de tus datos, puedes escribirnos a: <strong>abdiasriba@gmail.com</strong>.</p>
+  </div>
+</body>
+</html>

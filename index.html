@@ -15,15 +15,17 @@
 <body>
   <div class="card">
     <h1>Política de Privacidad de TOTP Vault</h1>
-    <p><strong>Última actualización:</strong> 15 de diciembre de 2026</p>
+    <p><strong>Última actualización:</strong> 16 de diciembre de 2026</p>
 
-    <p><strong>Abdias Rivera (Riveros)</strong>, San Luis Potosí, México, ha desarrollado la aplicación móvil <strong>TOTP Vault</strong> (paquete <code>com.abdias.totpvault</code>) como una herramienta de autenticación en dos pasos (2FA) con respaldo opcional en la nube bajo arquitectura de conocimiento cero (<em>Zero-Knowledge</em>).</p>
+    <p><strong>Abdias Rivera (Riveros)</strong>, San Luis Potosí, México, ha desarrollado la aplicación móvil de pago <strong>TOTP Vault</strong> (paquete <code>com.abdias.totpvault</code>) como una herramienta de autenticación en dos pasos (2FA) con sincronización cifrada en la nube bajo arquitectura de conocimiento cero (<em>Zero-Knowledge</em>).</p>
 
     <h2>1. Información que recopilamos</h2>
     <ul>
-      <li><strong>Identificador de usuario:</strong> un alias o nombre de usuario elegido libremente por el usuario (3 a 30 caracteres, letras, números, guion y guion bajo) para identificar su bóveda de respaldo. No solicitamos correo electrónico, número telefónico, contactos ni datos personales reales.</li>
-      <li><strong>Datos de la bóveda cifrada:</strong> si el usuario decide utilizar la función de sincronización en la nube, se almacena un paquete de datos cifrado que contiene sus cuentas TOTP (nombre del servicio y clave secreta).</li>
+      <li><strong>Identificador de usuario:</strong> un alias o nombre de usuario elegido libremente por el usuario (3 a 30 caracteres, letras, números, guion y guion bajo) para identificar su bóveda. No solicitamos correo electrónico, número telefónico, contactos ni datos personales reales.</li>
+      <li><strong>Identificador técnico del dispositivo:</strong> un identificador interno de la instalación utilizado únicamente durante el registro para limitar la creación a una cuenta por dispositivo y prevenir abuso del servicio. No se usa para publicidad ni para rastreo entre aplicaciones.</li>
+      <li><strong>Datos de la bóveda cifrada:</strong> un paquete de datos cifrado que contiene sus cuentas TOTP (nombre del servicio y clave secreta), almacenado en la nube para permitir la sincronización y la restauración en otros dispositivos.</li>
       <li><strong>Hash de autenticación:</strong> un resumen SHA-256 derivado de usuario y contraseña maestra, usado solo para validar el acceso al respaldo.</li>
+      <li><strong>Prueba de licencia de Google Play:</strong> al registrarse, la app obtiene un token de Google Play Integrity que se envía a nuestro servidor y se valida con Google para confirmar que la instalación proviene de Google Play Store y que la compra es legítima. Ese token no se almacena.</li>
       <li><strong>Fecha de actualización del respaldo:</strong> marca de tiempo del último guardado en la nube.</li>
     </ul>
     <p>La aplicación no recopila ubicación, contactos, identificadores publicitarios, estadísticas de uso ni datos de análisis. No contiene anuncios.</p>
@@ -37,12 +39,12 @@
     <p>El acceso a la cámara se emplea exclusivamente de forma local para escanear códigos QR de configuración <code>otpauth://</code> al agregar una cuenta. El análisis del código se realiza en el propio dispositivo; no se graban, almacenan ni transmiten imágenes o video, y la app no solicita ningún otro permiso sensible.</p>
 
     <h2>4. Compartición de datos con terceros</h2>
-    <p>No vendemos, alquilamos ni compartimos datos con terceros con fines publicitarios o de análisis. La infraestructura de almacenamiento en la nube opera sobre Cloudflare, Inc. únicamente para proveer la sincronización solicitada por el usuario.</p>
+    <p>No vendemos, alquilamos ni compartimos datos con terceros con fines publicitarios o de análisis. La infraestructura de almacenamiento en la nube opera sobre Cloudflare, Inc. únicamente para proveer la sincronización solicitada por el usuario, y la validación de licencia se realiza con la API de Google Play Integrity de Google LLC únicamente durante el registro.</p>
 
     <h2>5. Retención y eliminación de datos</h2>
-    <p>Los datos cifrados permanecen almacenados mientras el usuario mantenga su respaldo activo. El usuario puede eliminar permanente e inmediatamente su cuenta y todos sus datos asociados en cualquier momento mediante dos vías:</p>
+    <p>Los datos cifrados permanecen almacenados mientras la cuenta esté activa. El usuario puede eliminar permanente e inmediatamente su cuenta y todos sus datos asociados en cualquier momento mediante dos vías:</p>
     <ul>
-      <li>Directamente desde la aplicación móvil pulsando el botón <strong>«Eliminar mi cuenta»</strong>, que borra el respaldo en la nube y la copia local del dispositivo.</li>
+      <li>Directamente desde la aplicación móvil pulsando el botón <strong>«Eliminar mi cuenta»</strong>, que borra el respaldo en la nube, la copia local del dispositivo y el vínculo del dispositivo (lo que permite registrar una cuenta nueva en ese equipo).</li>
       <li>A través de nuestro portal web de eliminación de cuentas: <a href="./delete.html">Eliminar cuenta de TOTP Vault</a> (no requiere tener la app instalada).</li>
     </ul>
     <p>La eliminación es inmediata y total: no conservamos copias de respaldo ni registros de la bóveda eliminada.</p>

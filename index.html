@@ -10,51 +10,131 @@
     .card { background: #fff; padding: 24px; border-radius: 12px; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
     a { color: #0284c7; }
     code { background: #f1f5f9; padding: 1px 5px; border-radius: 4px; }
+    .lang-t { float: right; font-size: 0.85rem; cursor: pointer; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Política de Privacidad de TOTPkv</h1>
-    <p><strong>Última actualización:</strong> 17 de diciembre de 2026</p>
+    <a class="lang-t" href="#">English</a>
 
-    <p><strong>Autor: Riveros</strong> Riveros, San Luis Potosí, México · Soporte: <strong>totpkv@riveros.dev</strong></p>
-    <p><strong>Riveros</strong>, San Luis Potosí, México, ha desarrollado la aplicación móvil de pago <strong>TOTPkv</strong> (paquete <code>com.riveros.totpkv</code>) como una herramienta de autenticación en dos pasos (2FA) con sincronización cifrada en la nube bajo arquitectura de conocimiento cero (<em>Zero-Knowledge</em>).</p>
+    <!-- ===== ESPAÑOL ===== -->
+    <section data-lang="es">
+      <h1>Política de Privacidad de TOTPkv</h1>
+      <p><strong>Última actualización:</strong> 17 de diciembre de 2026</p>
 
-    <h2>1. Información que recopilamos</h2>
-    <ul>
-      <li><strong>Identificador de usuario:</strong> un alias o nombre de usuario elegido libremente por el usuario (3 a 30 caracteres, letras, números, guion y guion bajo) para identificar su bóveda. No solicitamos correo electrónico, número telefónico, contactos ni datos personales reales.</li>
-      <li><strong>Identificador técnico del dispositivo:</strong> un identificador interno de la instalación utilizado únicamente durante el registro para limitar la creación a una cuenta por dispositivo y prevenir abuso del servicio. No se usa para publicidad ni para rastreo entre aplicaciones.</li>
-      <li><strong>Datos de la bóveda cifrada:</strong> un paquete de datos cifrado que contiene sus cuentas TOTP (nombre del servicio y clave secreta), almacenado en la nube para permitir la sincronización y la restauración en otros dispositivos.</li>
-      <li><strong>Hash de autenticación:</strong> un resumen SHA-256 derivado de usuario y contraseña maestra, usado solo para validar el acceso al respaldo.</li>
-      <li><strong>Prueba de licencia de Google Play:</strong> al registrarse, la app obtiene un token de Google Play Integrity que se envía a nuestro servidor y se valida con Google para confirmar que la instalación proviene de Google Play Store y que la compra es legítima. Ese token no se almacena.</li>
-      <li><strong>Fecha de actualización del respaldo:</strong> marca de tiempo del último guardado en la nube.</li>
-    </ul>
-    <p>La aplicación no recopila ubicación, contactos, identificadores publicitarios, estadísticas de uso ni datos de análisis. No contiene anuncios.</p>
+      <p><strong>Autor: Riveros</strong> (San Luis Potosí, México) · Soporte: <strong>totpkv@riveros.dev</strong></p>
+      <p><strong>Riveros</strong>, San Luis Potosí, México, ha desarrollado la aplicación móvil de pago <strong>TOTPkv</strong> (paquete <code>com.riveros.totpkv</code>) como una herramienta de autenticación en dos pasos (2FA) con sincronización cifrada en la nube bajo arquitectura de conocimiento cero (<em>Zero-Knowledge</em>).</p>
 
-    <h2>2. Cifrado y seguridad de los datos (Zero-Knowledge)</h2>
-    <p>Todos los secretos TOTP se cifran localmente en el dispositivo del usuario mediante <strong>AES-GCM de 256 bits</strong> con una clave derivada de su contraseña maestra mediante <strong>PBKDF2-SHA256</strong> (150,000 iteraciones) antes de ser transmitidos a nuestros servidores alojados en la infraestructura de <strong>Cloudflare Workers y Cloudflare KV</strong>.</p>
-    <p>La contraseña maestra nunca se envía ni se almacena en nuestros servidores. Por lo tanto, el desarrollador no tiene acceso técnico para descifrar ni visualizar las cuentas TOTP almacenadas.</p>
-    <p>Toda la comunicación con el servidor se realiza mediante HTTPS. En el dispositivo, la bóveda local también se guarda cifrada con la misma clave derivada de la contraseña maestra.</p>
+      <h2>1. Información que recopilamos</h2>
+      <ul>
+        <li><strong>Identificador de usuario:</strong> un alias o nombre de usuario elegido libremente por el usuario (3 a 30 caracteres, letras, números, guion y guion bajo) para identificar su bóveda. No solicitamos correo electrónico, número telefónico, contactos ni datos personales reales.</li>
+        <li><strong>Identificador técnico del dispositivo:</strong> un identificador interno de la instalación utilizado únicamente durante el registro para limitar la creación a una cuenta por dispositivo y prevenir abuso del servicio. No se usa para publicidad ni para rastreo entre aplicaciones.</li>
+        <li><strong>Datos de la bóveda cifrada:</strong> un paquete de datos cifrado que contiene sus cuentas TOTP (nombre del servicio y clave secreta), almacenado en la nube para permitir la sincronización y la restauración en otros dispositivos.</li>
+        <li><strong>Hash de autenticación:</strong> un resumen SHA-256 derivado de usuario y contraseña maestra, usado solo para validar el acceso al respaldo.</li>
+        <li><strong>Prueba de licencia de Google Play:</strong> al registrarse, la app obtiene un token de Google Play Integrity que se envía a nuestro servidor y se valida con Google para confirmar que la instalación proviene de Google Play Store y que la compra es legítima. Ese token no se almacena.</li>
+        <li><strong>Fecha de actualización del respaldo:</strong> marca de tiempo del último guardado en la nube.</li>
+      </ul>
+      <p>La aplicación no recopila ubicación, contactos, identificadores publicitarios, estadísticas de uso ni datos de análisis. No contiene anuncios.</p>
 
-    <h2>3. Uso de la cámara y permisos</h2>
-    <p>El acceso a la cámara se emplea exclusivamente de forma local para escanear códigos QR de configuración <code>otpauth://</code> al agregar una cuenta. El análisis del código se realiza en el propio dispositivo; no se graban, almacenan ni transmiten imágenes o video, y la app no solicita ningún otro permiso sensible.</p>
+      <h2>2. Cifrado y seguridad de los datos (Zero-Knowledge)</h2>
+      <p>Todos los secretos TOTP se cifran localmente en el dispositivo del usuario mediante <strong>AES-GCM de 256 bits</strong> con una clave derivada de su contraseña maestra mediante <strong>PBKDF2-SHA256</strong> (150,000 iteraciones) antes de ser transmitidos a nuestros servidores alojados en la infraestructura de <strong>Cloudflare Workers y Cloudflare KV</strong>.</p>
+      <p>La contraseña maestra nunca se envía ni se almacena en nuestros servidores. Por lo tanto, el desarrollador no tiene acceso técnico para descifrar ni visualizar las cuentas TOTP almacenadas.</p>
+      <p>Toda la comunicación con el servidor se realiza mediante HTTPS. En el dispositivo, la bóveda local también se guarda cifrada con la misma clave derivada de la contraseña maestra.</p>
 
-    <h2>4. Compartición de datos con terceros</h2>
-    <p>No vendemos, alquilamos ni compartimos datos con terceros con fines publicitarios o de análisis. La infraestructura de almacenamiento en la nube opera sobre Cloudflare, Inc. únicamente para proveer la sincronización solicitada por el usuario, y la validación de licencia se realiza con la API de Google Play Integrity de Google LLC únicamente durante el registro.</p>
+      <h2>3. Uso de la cámara y permisos</h2>
+      <p>El acceso a la cámara se emplea exclusivamente de forma local para escanear códigos QR de configuración <code>otpauth://</code> al agregar una cuenta. El análisis del código se realiza en el propio dispositivo; no se graban, almacenan ni transmiten imágenes o video, y la app no solicita ningún otro permiso sensible.</p>
 
-    <h2>5. Retención y eliminación de datos</h2>
-    <p>Los datos cifrados permanecen almacenados mientras la cuenta esté activa. El usuario puede eliminar permanente e inmediatamente su cuenta y todos sus datos asociados en cualquier momento mediante dos vías:</p>
-    <ul>
-      <li>Directamente desde la aplicación móvil pulsando el botón <strong>«Eliminar mi cuenta»</strong>, que borra el respaldo en la nube, la copia local del dispositivo y el vínculo del dispositivo (lo que permite registrar una cuenta nueva en ese equipo).</li>
-      <li>A través de nuestro portal web de eliminación de cuentas: <a href="./delete.html">Eliminar cuenta de TOTPkv</a> (no requiere tener la app instalada).</li>
-    </ul>
-    <p>La eliminación es inmediata y total: no conservamos copias de respaldo ni registros de la bóveda eliminada.</p>
+      <h2>4. Compartición de datos con terceros</h2>
+      <p>No vendemos, alquilamos ni compartimos datos con terceros con fines publicitarios o de análisis. La infraestructura de almacenamiento en la nube opera sobre Cloudflare, Inc. únicamente para proveer la sincronización solicitada por el usuario, y la validación de licencia se realiza con la API de Google Play Integrity de Google LLC únicamente durante el registro.</p>
 
-    <h2>6. Menores de edad</h2>
-    <p>La aplicación está dirigida a personas mayores de 18 años y no está diseñada para menores ni recopila datos de menores de forma intencional.</p>
+      <h2>5. Retención y eliminación de datos</h2>
+      <p>Los datos cifrados permanecen almacenados mientras la cuenta esté activa. El usuario puede eliminar permanente e inmediatamente su cuenta y todos sus datos asociados en cualquier momento mediante dos vías:</p>
+      <ul>
+        <li>Directamente desde la aplicación móvil pulsando el botón <strong>«Eliminar mi cuenta»</strong>, que borra el respaldo en la nube, la copia local del dispositivo y el vínculo del dispositivo (lo que permite registrar una cuenta nueva en ese equipo).</li>
+        <li>A través de nuestro portal web de eliminación de cuentas: <a href="./delete.html">Eliminar cuenta de TOTPkv</a> (no requiere tener la app instalada).</li>
+      </ul>
+      <p>La eliminación es inmediata y total: no conservamos copias de respaldo ni registros de la bóveda eliminada.</p>
 
-    <h2>7. Contacto</h2>
-    <p>Si tienes preguntas sobre esta Política de Privacidad o deseas ejercer la eliminación de tus datos, puedes escribirnos a: <strong>totpkv@riveros.dev</strong> (soporte) — Autor: Riveros, © 2026 Riveros.</p>
+      <h2>6. Menores de edad</h2>
+      <p>La aplicación está dirigida a personas mayores de 18 años y no está diseñada para menores ni recopila datos de menores de forma intencional.</p>
+
+      <h2>7. Contacto</h2>
+      <p>Si tienes preguntas sobre esta Política de Privacidad o deseas ejercer la eliminación de tus datos, puedes escribirnos a: <strong>totpkv@riveros.dev</strong> (soporte) — Autor: Riveros, © 2026 Riveros.</p>
+    </section>
+
+    <!-- ===== ENGLISH ===== -->
+    <section data-lang="en" hidden>
+      <h1>Privacy Policy of TOTPkv</h1>
+      <p><strong>Last updated:</strong> December 17, 2026</p>
+
+      <p><strong>Author: Riveros</strong> (San Luis Potosí, Mexico) · Support: <strong>totpkv@riveros.dev</strong></p>
+      <p><strong>Riveros</strong>, San Luis Potosí, Mexico, has developed the paid mobile application <strong>TOTPkv</strong> (package <code>com.riveros.totpkv</code>) as a two-factor authentication (2FA) tool with encrypted cloud synchronisation under a zero-knowledge architecture.</p>
+
+      <h2>1. Information we collect</h2>
+      <ul>
+        <li><strong>User identifier:</strong> an alias or username freely chosen by the user (3 to 30 characters: letters, digits, hyphen and underscore) to identify their vault. We do not request email address, phone number, contacts or real personal data.</li>
+        <li><strong>Technical device identifier:</strong> an internal installation identifier used only during registration to limit account creation to one account per device and to prevent service abuse. It is not used for advertising or cross-app tracking.</li>
+        <li><strong>Encrypted vault data:</strong> an encrypted data package containing your TOTP accounts (service name and secret key), stored in the cloud to allow synchronisation and restoration on other devices.</li>
+        <li><strong>Authentication hash:</strong> a SHA-256 digest derived from the username and the master password, used only to validate access to the backup.</li>
+        <li><strong>Google Play licence proof:</strong> during registration the app obtains a Google Play Integrity token that is sent to our server and validated with Google to confirm that the install comes from Google Play Store and that the purchase is legitimate. That token is not stored.</li>
+        <li><strong>Backup update timestamp:</strong> time of the last save to the cloud.</li>
+      </ul>
+      <p>The application does not collect location, contacts, advertising identifiers, usage statistics or analytics data. It contains no ads.</p>
+
+      <h2>2. Data encryption and security (zero-knowledge)</h2>
+      <p>All TOTP secrets are encrypted locally on the user's device using <strong>AES-GCM 256-bit</strong> with a key derived from the master password via <strong>PBKDF2-SHA256</strong> (150,000 iterations) before being transmitted to our servers hosted on <strong>Cloudflare Workers and Cloudflare KV</strong>.</p>
+      <p>The master password is never sent to or stored on our servers. Therefore the developer has no technical ability to decrypt or view the stored TOTP accounts.</p>
+      <p>All communication with the server uses HTTPS. On the device, the local vault is also stored encrypted with the same key derived from the master password.</p>
+
+      <h2>3. Camera use and permissions</h2>
+      <p>Camera access is used only locally to scan <code>otpauth://</code> QR codes when adding an account. Decoding happens on the device itself; no images or video are recorded, stored or transmitted, and the app requests no other sensitive permission.</p>
+
+      <h2>4. Sharing data with third parties</h2>
+      <p>We do not sell, rent or share data with third parties for advertising or analytics purposes. Cloud storage runs on Cloudflare, Inc. solely to provide the synchronisation requested by the user, and licence validation is performed with Google's Play Integrity API (Google LLC) only during registration.</p>
+
+      <h2>5. Data retention and deletion</h2>
+      <p>Encrypted data is kept while the account is active. The user can permanently and immediately delete their account and all associated data at any time in two ways:</p>
+      <ul>
+        <li>Directly from the mobile app by pressing <strong>«Delete my account»</strong>, which erases the cloud backup, the local copy on the device and the device link (so a new account can be registered on that device).</li>
+        <li>Through our web account deletion portal: <a href="./delete.html">Delete TOTPkv account</a> (the app does not need to be installed).</li>
+      </ul>
+      <p>Deletion is immediate and complete: we keep no backup copies or records of the deleted vault.</p>
+
+      <h2>6. Minors</h2>
+      <p>The application is aimed at people aged 18 or older; it is not designed for minors and does not intentionally collect data from minors.</p>
+
+      <h2>7. Contact</h2>
+      <p>If you have questions about this Privacy Policy or wish to request deletion of your data, write to us at: <strong>totpkv@riveros.dev</strong> (support) — Author: Riveros, © 2026 Riveros.</p>
+    </section>
   </div>
+
+  <script>
+    // Idioma: preferencia guardada o idioma del navegador (en* -> English)
+    (function () {
+      var saved = null;
+      try { saved = localStorage.getItem("lang"); } catch (e) {}
+      var nav = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || "es";
+      var lang = (saved === "es" || saved === "en") ? saved : (String(nav).toLowerCase().indexOf("en") === 0 ? "en" : "es");
+      function apply() {
+        document.documentElement.lang = lang;
+        document.title = (lang === "es" ? "Política de Privacidad" : "Privacy Policy") + " - TOTPkv";
+        document.querySelectorAll("[data-lang]").forEach(function (el) {
+          el.hidden = el.getAttribute("data-lang") !== lang;
+        });
+        document.querySelectorAll(".lang-t").forEach(function (a) {
+          a.textContent = lang === "es" ? "English" : "Español";
+        });
+      }
+      document.querySelectorAll(".lang-t").forEach(function (a) {
+        a.addEventListener("click", function (e) {
+          e.preventDefault();
+          lang = lang === "es" ? "en" : "es";
+          try { localStorage.setItem("lang", lang); } catch (e) {}
+          apply();
+        });
+      });
+      apply();
+    })();
+  </script>
 </body>
 </html>

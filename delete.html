@@ -14,18 +14,27 @@
     button:disabled { opacity: 0.6; cursor: default; }
     #msg { margin-top: 12px; font-size: 0.9rem; text-align: center; }
     a { color: #38bdf8; font-size: 0.85rem; }
+    .lang-t { display: block; text-align: right; font-size: 0.75rem; text-decoration: none; margin-bottom: 8px; }
   </style>
 </head>
 <body>
   <div class="card">
-    <h1>Eliminar Cuenta de TOTPkv</h1>
-    <p>Ingresa tu nombre de usuario y tu contraseña maestra para borrar permanentemente tu bóveda cifrada de nuestros servidores en la nube.</p>
+    <a class="lang-t" href="#">English</a>
 
-    <input type="text" id="username" placeholder="Nombre de usuario" autocomplete="off" autocapitalize="none" spellcheck="false" />
-    <input type="password" id="master-pass" placeholder="Contraseña maestra" autocomplete="off" />
-    <button id="btn-delete">Eliminar permanentemente mi cuenta</button>
+    <div data-lang="es">
+      <h1>Eliminar Cuenta de TOTPkv</h1>
+      <p>Ingresa tu nombre de usuario y tu contraseña maestra para borrar permanentemente tu bóveda cifrada de nuestros servidores en la nube.</p>
+    </div>
+    <div data-lang="en" hidden>
+      <h1>Delete TOTPkv Account</h1>
+      <p>Enter your username and master password to permanently erase your encrypted vault from our cloud servers.</p>
+    </div>
+
+    <input type="text" id="username" data-i18n-ph="ph_user" placeholder="Nombre de usuario" autocomplete="off" autocapitalize="none" spellcheck="false" />
+    <input type="password" id="master-pass" data-i18n-ph="ph_pass" placeholder="Contraseña maestra" autocomplete="off" />
+    <button id="btn-delete" data-i18n="btn_delete">Eliminar permanentemente mi cuenta</button>
     <div id="msg"></div>
-    <p style="text-align:center; margin-top:16px;"><a href="./index.html">Política de Privacidad</a></p>
+    <p style="text-align:center; margin-top:16px;"><a href="./index.html" data-i18n="link_privacy">Política de Privacidad</a></p>
   </div>
 
   <script>
@@ -33,6 +42,76 @@
     // No lleva X-App-Token: el Worker autoriza /delete por origen permitido,
     // y la operacion se valida con authHash derivado de la contraseña maestra.
     const WORKER_URL = "https://totp.abdias-d9e.workers.dev";
+
+    const STR = {
+      es: {
+        ph_user: "Nombre de usuario",
+        ph_pass: "Contraseña maestra",
+        btn_delete: "Eliminar permanentemente mi cuenta",
+        link_privacy: "Política de Privacidad",
+        only_login: "Usuario registrado",
+        need_all: "Completa ambos campos.",
+        bad_user: "Usuario invalido: usa de 3 a 30 caracteres (letras, numeros, - o _).",
+        working: "Verificando credenciales y eliminando...",
+        ok: "Tu cuenta y respaldo cifrado han sido eliminados por completo.",
+        not_found: "No existe una cuenta con ese usuario en la nube.",
+        bad_pass: "Contraseña maestra incorrecta.",
+        forbidden: "El servidor rechazo la solicitud (CORS/token). Contacta al desarrollador.",
+        generic: "No se pudo eliminar la cuenta.",
+        net: "Error de conexion con el servidor.",
+        title: "Eliminar Cuenta"
+      },
+      en: {
+        ph_user: "Username",
+        ph_pass: "Master password",
+        btn_delete: "Permanently delete my account",
+        link_privacy: "Privacy Policy",
+        only_login: "Registered user",
+        need_all: "Fill in both fields.",
+        bad_user: "Invalid username: use 3 to 30 characters (letters, digits, - or _).",
+        working: "Verifying credentials and deleting...",
+        ok: "Your account and encrypted backup have been completely deleted.",
+        not_found: "No account with that username exists in the cloud.",
+        bad_pass: "Wrong master password.",
+        forbidden: "The server rejected the request (CORS/token). Contact the developer.",
+        generic: "Could not delete the account.",
+        net: "Connection error with the server.",
+        title: "Delete Account"
+      }
+    };
+
+    const saved = (function () { try { return localStorage.getItem("lang"); } catch (e) { return null; } })();
+    const nav = (navigator.languages && navigator.languages.length ? navigator.languages[0] : navigator.language) || "es";
+    let LANG = (saved === "es" || saved === "en") ? saved : (String(nav).toLowerCase().indexOf("en") === 0 ? "en" : "es");
+
+    const S = (k) => (STR[LANG] && STR[LANG][k]) || STR.es[k] || k;
+
+    function applyLang() {
+      document.documentElement.lang = LANG;
+      document.title = S("title") + " - TOTPkv";
+      document.querySelectorAll("[data-lang]").forEach(el => {
+        el.hidden = el.getAttribute("data-lang") !== LANG;
+      });
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        el.textContent = S(el.getAttribute("data-i18n"));
+      });
+      document.querySelectorAll("[data-i18n-ph]").forEach(el => {
+        el.placeholder = S(el.getAttribute("data-i18n-ph"));
+      });
+      document.querySelectorAll(".lang-t").forEach(a => {
+        a.textContent = LANG === "es" ? "English" : "Español";
+      });
+    }
+
+    document.querySelectorAll(".lang-t").forEach(a => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        LANG = LANG === "es" ? "en" : "es";
+        try { localStorage.setItem("lang", LANG); } catch (e2) {}
+        applyLang();
+      });
+    });
+    applyLang();
 
     const btn = document.getElementById("btn-delete");
     const msgEl = document.getElementById("msg");
@@ -54,16 +133,16 @@
       const pass = document.getElementById("master-pass").value;
 
       if (!user || !pass) {
-        setMsg("Completa ambos campos.", "#f87171");
+        setMsg(S("need_all"), "#f87171");
         return;
       }
       if (!/^[a-zA-Z0-9_-]{3,30}$/.test(user)) {
-        setMsg("Usuario invalido: usa de 3 a 30 caracteres (letras, numeros, - o _).", "#f87171");
+        setMsg(S("bad_user"), "#f87171");
         return;
       }
 
       btn.disabled = true;
-      setMsg("Verificando credenciales y eliminando...");
+      setMsg(S("working"));
 
       try {
         const authHash = await sha256Hex(`auth:${user}:${pass}`);
@@ -78,18 +157,18 @@
         try { data = await res.json(); } catch (_) {}
 
         if (res.ok) {
-          setMsg("Tu cuenta y respaldo cifrado han sido eliminados por completo.", "#4ade80");
+          setMsg(S("ok"), "#4ade80");
         } else if (res.status === 404) {
-          setMsg("No existe una cuenta con ese usuario en la nube.", "#f87171");
+          setMsg(S("not_found"), "#f87171");
         } else if (res.status === 401) {
-          setMsg("Contraseña maestra incorrecta.", "#f87171");
+          setMsg(S("bad_pass"), "#f87171");
         } else if (res.status === 403) {
-          setMsg("El servidor rechazo la solicitud (CORS/token). Contacta al desarrollador.", "#f87171");
+          setMsg(S("forbidden"), "#f87171");
         } else {
-          setMsg(data.error || "No se pudo eliminar la cuenta.", "#f87171");
+          setMsg(data.error || S("generic"), "#f87171");
         }
       } catch (err) {
-        setMsg("Error de conexion con el servidor.", "#f87171");
+        setMsg(S("net"), "#f87171");
       } finally {
         btn.disabled = false;
       }

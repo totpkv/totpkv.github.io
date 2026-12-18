@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eliminar Cuenta - TOTP Vault</title>
+  <title>Eliminar Cuenta - TOTPkv</title>
   <style>
     body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; padding: 16px; }
     .card { background: #1e293b; padding: 24px; border-radius: 12px; max-width: 420px; width: 100%; }
@@ -18,7 +18,7 @@
 </head>
 <body>
   <div class="card">
-    <h1>Eliminar Cuenta de TOTP Vault</h1>
+    <h1>Eliminar Cuenta de TOTPkv</h1>
     <p>Ingresa tu nombre de usuario y tu contraseña maestra para borrar permanentemente tu bóveda cifrada de nuestros servidores en la nube.</p>
 
     <input type="text" id="username" placeholder="Nombre de usuario" autocomplete="off" autocapitalize="none" spellcheck="false" />
@@ -29,7 +29,7 @@
   </div>
 
   <script>
-    // Worker de TOTP Vault (v1.2 con CORS para https://totpkv.github.io).
+    // Worker de TOTPkv (v1.2 con CORS para https://totpkv.github.io).
     // No lleva X-App-Token: el Worker autoriza /delete por origen permitido,
     // y la operacion se valida con authHash derivado de la contraseña maestra.
     const WORKER_URL = "https://totp.abdias-d9e.workers.dev";
